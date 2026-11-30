@@ -143,7 +143,7 @@
 <body>
 <aside class="side">
   <div class="brand"><span class="logo">B</span><div><b>Bounce Days</b><small>Break-even model</small></div></div>
-  <nav id="nav"><a href="#s-snap" data-s="s-snap" class="snapnav"><i class="r"></i>Snapshot</a><div class="navsep"></div><a href="#s-l2" data-s="s-l2"><i class="r"></i>Totals and uptick</a><a href="#s-l3" data-s="s-l3"><i class="g"></i>Week by week</a><a href="#s-l4" data-s="s-l4"><i class="g"></i>By bucket</a><div class="grp">Inputs and assumptions</div><a href="#s-inp" data-s="s-inp"><i class="n"></i>Inputs</a><a href="#s-cfg" data-s="s-cfg"><i class="g"></i>Additional configs</a><a href="#s-lw" data-s="s-lw"><i class="r"></i>Welcome benefits</a><a href="#s-ben" data-s="s-ben"><i class="r"></i>Usual benefits</a><a href="#s-ms" data-s="s-ms"><i class="r"></i>Milestones</a><a href="#s-bm" data-s="s-bm"><i class="n"></i>Break-even math</a><div class="grp">Data</div><a href="#s-ret" data-s="s-ret"><i class="g"></i>Retention data</a><a href="#s-src" data-s="s-src"><i class="n"></i>Sources</a></nav>
+  <nav id="nav"><a href="#s-snap" data-s="s-snap" class="snapnav"><i class="r"></i>Snapshot</a><div class="navsep"></div><a href="#s-l2" data-s="s-l2"><i class="r"></i>Totals and uptick</a><a href="#s-l3" data-s="s-l3"><i class="g"></i>Week by week</a><a href="#s-l4" data-s="s-l4"><i class="g"></i>By bucket</a><div class="grp">Inputs and assumptions</div><a href="#s-inp" data-s="s-inp"><i class="n"></i>Inputs</a><a href="#s-cfg" data-s="s-cfg"><i class="g"></i>Additional configs</a><a href="#s-lw" data-s="s-lw"><i class="r"></i>Launch benefits</a><a href="#s-ben" data-s="s-ben"><i class="r"></i>Usual benefits</a><a href="#s-ms" data-s="s-ms"><i class="r"></i>Milestones</a><a href="#s-bm" data-s="s-bm"><i class="n"></i>Break-even math</a><div class="grp">Data</div><a href="#s-ret" data-s="s-ret"><i class="g"></i>Retention data</a><a href="#s-src" data-s="s-src"><i class="n"></i>Sources</a></nav>
   <button class="reset" onclick="location.reload()">↺ Reset all values</button>
 </aside>
 <div class="wrap">
@@ -155,7 +155,7 @@
   <h2><i></i>Snapshot</h2>
   <div class="sb first"><h4>What we are proposing</h4>
   <div class="prop">
-    <div class="pc"><span class="pn">1</span><b>At launch: welcome benefits</b><p>Every existing rider gets a one-time gift, sized by their Bounce Days (see Welcome benefits). Inactive riders get it after they come back and pay.</p></div>
+    <div class="pc"><span class="pn">1</span><b>At launch: Thank You and Welcome back</b><p>Active riders get a one-time Thank You benefit on launch day. Riders inactive on 7 Dec get a Welcome back benefit after they come back and pay. Both are sized by Bounce Days.</p></div>
     <div class="pc"><span class="pn">2</span><b>Bounce Days counted on actuals</b><p>Each rider starts from the paid rental days they already have. Nothing is reset.</p></div>
     <div class="pc"><span class="pn">3</span><b>Same milestones for everyone</b><p>New and existing riders follow one milestone schedule, from their current Bounce Day onwards.</p></div>
   </div>
@@ -164,9 +164,9 @@
   <div class="sb"><h4>Who pays, who earns</h4>
   <table class="ptab"><thead><tr><th style="width:30%">Segment</th><th style="width:40%">Extra money from</th><th>Cost to Bounce</th></tr></thead><tbody>
     <tr><td><b>New riders</b><small>First rental on or after 7 Dec</small></td><td>Longer journeys + more come back after leaving</td><td>Milestones</td></tr>
-    <tr><td><b>Active riders</b><small>Renting on 7 Dec</small></td><td>Longer journeys + more come back after leaving</td><td>Welcome gift + milestones</td></tr>
-    <tr><td><b>Natural returners</b><small>Inactive on 7 Dec, would have come back anyway</small></td><td>Longer journeys + more come back after leaving</td><td>Welcome gift + milestones</td></tr>
-    <tr><td><b>Extra returners</b><small>Inactive on 7 Dec, came back because of the programme</small></td><td>All their rental days after return</td><td>Welcome gift + milestones</td></tr>
+    <tr><td><b>Active riders</b><small>Renting on 7 Dec</small></td><td>Longer journeys + more come back after leaving</td><td>Thank You benefit + milestones</td></tr>
+    <tr><td><b>Natural returners</b><small>Inactive on 7 Dec, would have come back anyway</small></td><td>Longer journeys + more come back after leaving</td><td>Welcome back benefit + milestones</td></tr>
+    <tr><td><b>Extra returners</b><small>Inactive on 7 Dec, came back because of the programme</small></td><td>All their rental days after return</td><td>Welcome back benefit + milestones</td></tr>
   </tbody></table></div>
 
   <div class="sb"><h4>Metrics to watch</h4>
@@ -184,7 +184,7 @@
 <section id="s-l2" class="sec r">
   <h2><i></i>Totals and uptick <span class="sub">to <span id="la_end1"></span></span></h2>
   <div class="ups" id="la_ups"></div>
-  <table class="lt"><thead><tr><th>Segment</th><th class="r">Riders</th><th class="r">Extra rental days</th><th class="r">Margin: longer journeys</th><th class="r">Margin: returns</th><th class="r">Welcome gifts</th><th class="r">Milestone benefits</th><th class="r">Total cost</th><th class="r">Net</th></tr></thead><tbody id="la_l2"></tbody></table>
+  <table class="lt"><thead><tr><th>Segment</th><th class="r">Riders</th><th class="r">Extra rental days</th><th class="r">Margin: longer journeys</th><th class="r">Margin: returns</th><th class="r">Launch benefits</th><th class="r">Milestone benefits</th><th class="r">Total cost</th><th class="r">Net</th></tr></thead><tbody id="la_l2"></tbody></table>
 </section>
 <section id="s-l3" class="sec g">
   <h2><i></i>Week by week</h2>
@@ -192,11 +192,11 @@
     <tr><th></th><th class="grp" colspan="2">New riders</th><th class="gap"></th><th class="grp" colspan="2">Active riders</th><th class="gap"></th><th class="grp" colspan="2">Natural returners</th><th class="gap"></th><th class="grp" colspan="2">Extra returners</th><th class="gap"></th><th class="grp" colspan="3">Break-even by then</th></tr>
     <tr><th>Period</th><th class="r">Margin</th><th class="r">Cost</th><th class="gap"></th><th class="r">Margin</th><th class="r">Cost</th><th class="gap"></th><th class="r">Margin</th><th class="r">Cost</th><th class="gap"></th><th class="r">Margin</th><th class="r">Cost</th><th class="gap"></th><th class="r">Net so far</th><th class="r">Journey length needed</th><th class="r">Increase</th></tr>
   </thead><tbody id="la_l3"></tbody></table></div>
-  <p class="note">"Needed" is what it takes to be back at zero by the end of that period. Early periods need more because welcome gifts are paid up front.</p>
+  <p class="note">"Needed" is what it takes to be back at zero by the end of that period. Early periods need more because launch benefits are paid up front.</p>
 </section>
 <section id="s-l4" class="sec g">
   <h2><i></i>By bucket</h2>
-  <div class="scroll" style="margin-top:12px"><table class="lt" style="margin-top:0"><thead><tr><th>Segment</th><th>Bucket</th><th class="r">Riders</th><th class="r">Extra rental days</th><th class="r">Margin: longer journeys</th><th class="r">Margin: returns</th><th class="r">Welcome gifts</th><th class="r">Milestone benefits</th><th class="r">Total cost</th><th class="r">Net</th><th>Uptick needed</th></tr></thead><tbody id="la_l4"></tbody></table></div>
+  <div class="scroll" style="margin-top:12px"><table class="lt" style="margin-top:0"><thead><tr><th>Segment</th><th>Bucket</th><th class="r">Riders</th><th class="r">Extra rental days</th><th class="r">Margin: longer journeys</th><th class="r">Margin: returns</th><th class="r">Launch benefits</th><th class="r">Milestone benefits</th><th class="r">Total cost</th><th class="r">Net</th><th>Uptick needed</th></tr></thead><tbody id="la_l4"></tbody></table></div>
   <p class="note">Active riders are grouped by Bounce Day at launch; returners by time away on 7 Dec. Buckets follow where the exit curve and the return curve change slope.</p>
 </section>
 <div class="divider"><span>Inputs and assumptions</span></div>
@@ -242,10 +242,13 @@
   <p class="note" id="tailNote"></p>
 </section>
 <section id="s-lw" class="sec n">
-  <h2><i></i>Welcome benefits</h2>
-  <p class="note" style="margin-top:6px">The only launch input. A one-time gift by the rider's current Bounce Days. Its cost uses each benefit's <b>cost per use and Used %</b> from Usual benefits, so it changes when those change.</p>
-  <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Active riders</th><th class="r">Inactive riders</th><th class="r">Inactive back in 30 days</th><th class="r">Cost</th></tr></thead><tbody id="la_wgT"></tbody></table></div>
-  <p class="note">Active riders get it at launch. Inactive riders get it only after they come back and pay for a plan.</p>
+  <h2><i></i>Launch benefits</h2>
+  <p class="note" style="margin-top:6px">The only launch inputs. Both are one-time, at launch, by the rider's current Bounce Days. Costs use each benefit's <b>cost per use and Used %</b> from Usual benefits.</p>
+  <h3>Thank You benefits: active riders, on launch day</h3>
+  <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Active riders</th><th class="r">Cost</th></tr></thead><tbody id="la_tgT"></tbody></table></div>
+  <h3>Welcome back benefits: riders inactive on 7 Dec, after their first paid plan</h3>
+  <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Inactive riders</th><th class="r">Back in 30 days (today's rate)</th><th class="r">Cost</th></tr></thead><tbody id="la_rgT"></tbody></table></div>
+  <p class="note">Welcome back is only for the fixed list of riders inactive on 7 Dec, so active riders can't lapse to get it. Promoted to inactive riders as a win-back offer; extra riders it brings back also get it (counted in the totals above).</p>
 </section>
 <section id="s-ben" class="sec r">
   <h2><i></i>Usual benefits</h2>
@@ -265,7 +268,7 @@
   <h2><i></i>Break-even math</h2>
   <div class="formula">
     <b>Who is counted.</b> Four segments, each rider tagged once by where they were on 7 Dec 2026: new riders (first rental on or after launch, at the weekly rate in Inputs), active riders (renting on 7 Dec, by their Bounce Day), natural returners and extra returners (inactive on 7 Dec, by time away). Every rider follows the same milestones from their current Bounce Day, and the same exit curve (Retention data).<br>
-    <b>Cost.</b> Welcome benefits (active riders at launch; inactive riders once they come back and pay) plus milestone benefits for everyone. Each benefit costs its cost per use × Used % (Usual benefits).<br>
+    <b>Cost.</b> Launch benefits (Thank You for active riders on launch day; Welcome back for riders inactive on 7 Dec, once they come back and pay) plus milestone benefits for everyone. Each benefit costs its cost per use × Used % (Usual benefits).<br>
     <b>Margin.</b> Two sources, each rental day counted once. Longer journeys: every exit rate falls by X, so a journey is 1 ÷ (1 − X) times as long. Returns: of riders who end a journey, more come back within 30 days (today 22.2%), resuming at their Bounce Day after about 15 days off; and more riders inactive on 7 Dec come back within 30 days. Extra rental days × margin on an extra day (Inputs).<br>
     <b>Break-even.</b> Journey length and return rate are raised by the same %, and the model finds the smallest rise at which the margin from both equals the cost over the output period. "Week by week" repeats this for each period: what it would take to be back at zero by then.<br>
     <b>Journey length (projected).</b> 1 ÷ exit rate per rental day, with exit rates taken in Bounce Day bands (1–14, 15–28, 29–91, 92–175, 176+) and combined with fixed weights (active riders at launch), so the mix of new and long-tenure riders doesn't move it. Compared programme vs holdout.<br>
@@ -288,7 +291,7 @@
     · <b>Return rates (30 days, no offer):</b> averaged over five reference dates, Jun–Oct 2026: 2–14 days away 17.5%, 15–30 days 8.7%, 31–60 days 4.8%, 61–180 days 2.6%, 181+ days 0.7%. 22.2% for riders 2–7 days after a journey ends.<br>
     · <b>Returners leave faster:</b> exit rate in the first 8 weeks back, 6,863 returns Jun–Sep 2026, ×1.7 to ×3.9 against continuous riders at the same Bounce Day.<br>
     · <b>New riders: 923 a week,</b> the average of the last 12 complete weeks to 22 Nov 2026, leaving out the 4 festive weeks (19 Oct – 15 Nov, about 1,270–1,440 a week).<br>
-    <b>Owner inputs:</b> costs per rental day (energy ₹80, maintenance ₹20, bike ₹100); launch date 7 Dec 2026; welcome benefits; milestone schedule; goodie prices (holder ₹150, raincoat ₹300, helmet ₹400, gold ₹200).<br>
+    <b>Owner inputs:</b> costs per rental day (energy ₹80, maintenance ₹20, bike ₹100); launch date 7 Dec 2026; Thank You and Welcome back benefits; milestone schedule; goodie prices (holder ₹150, raincoat ₹300, helmet ₹400, gold ₹200).<br>
     <b>Assumptions (the benefits don't exist yet, so there's no data):</b> Used % for each benefit (hold 50%, pay later 30%, free day 90%, EMI 17.5%, goodies 100%); 10% of pay-later days never paid; EMI cost only when a daily rider switches to a 7-day plan; returners spend about 15 days off before coming back. Benefit costs use actual prices: free day ₹295.5, pay later at the 1-day price ₹338, EMI week 7 × ₹338 − ₹1,938 = ₹430, hold ₹195.5 − ₹150 fee = ₹46.
   </div>
 </section>
@@ -395,16 +398,14 @@ const LA_RMUL = [3.9, 3.08, 2.16, 1.71, 1.77], LA_RDAYS = [6943, 18152, 90797, 5
 const LA_GAPS = LA_RB.map(r=>['Away '+r[0]+' days']);
 const LA_BANDS = [[1,14],[15,28],[29,91],[92,175],[176,100000]];
 const LA_BN = ['1–14','15–28','29–91','92–175','176+'];
-const LA_WBANDS = [[1,30],[31,60],[61,120],[121,100000]];
-const LA_WBN = ['1–30','31–60','61–120','121+'];
-// riders in each welcome band (data to 25 Nov 2026): active now, inactive now, inactive expected back within 30 days (today's rates)
-const LA_WCNT = [[3421,21165,663],[1819,8335,260],[2045,7958,284],[3285,5050,248]];
-const LA_WK = ['unlock','hold','pl','emi','free'], LA_WKN = ['2 hrs unlock','Hold EV','Pay later','EMI week','Free day'];
-let LA_WG = [
-  {unlock:1,hold:1,pl:0,emi:0,free:0},
-  {unlock:1,hold:1,pl:1,emi:0,free:0},
-  {unlock:1,hold:1,pl:1,emi:1,free:0},
-  {unlock:1,hold:1,pl:1,emi:1,free:1}];
+const LA_WK = ['unlock','hold','pl','emi','free'];
+// Thank You (active riders, data to 25 Nov 2026): [lo, hi, label, active riders]
+const LA_TB = [[1,60,'1–60',5240],[61,180,'61–180',3419],[181,365,'181–365',1567],[366,100000,'365+',344]];
+let LA_TG = [{unlock:1,hold:1,pl:0,emi:0,free:0},{unlock:1,hold:1,pl:1,emi:0,free:0},{unlock:1,hold:1,pl:1,emi:1,free:0},{unlock:1,hold:1,pl:1,emi:1,free:1}];
+// Welcome back (riders inactive on 7 Dec): [lo, hi, label, inactive riders, expected back within 30 days at today's rates]
+const LA_WB = [[1,60,'1–60',29500,923],[61,100000,'61+',13008,532]];
+let LA_RG = [{unlock:1,hold:1,pl:1,emi:0,free:1},{unlock:1,hold:1,pl:1,emi:1,free:1}];
+const laPack = w => LA_WK.reduce((a,k)=>a+(w[k]||0)*(LA_CTX.grantK[k]||0),0);
 let LA_T = 182; const LA_DMAX = 1300;   // set from the output period
 let LA_CTX = null, LA_H = null, PER = [], PIDX = [];
 const laBand = b => LA_BANDS.findIndex(([lo,hi])=>b>=lo && b<=hi);
@@ -421,8 +422,8 @@ function laHaz(){ const h=new Float64Array(LA_DMAX+2), td=tailDay(); for(let d=1
 function laSurv(k){ const S=new Float64Array(LA_DMAX+2), CS=new Float64Array(LA_DMAX+2); S[1]=1;
   for(let d=1; d<=LA_DMAX; d++) S[d+1]=S[d]*(1-Math.min(1,k*LA_H[d]));
   for(let d=1; d<=LA_DMAX+1; d++) CS[d]=CS[d-1]+S[d]; return {S,CS}; }
-const laWBand = b => LA_WBANDS.findIndex(([lo,hi])=>b>=lo && b<=hi);
-function laGift(b){ const w=LA_WG[laWBand(b)], g=LA_CTX.grantK; return LA_WK.reduce((a,k)=>a+(w[k]||0)*(g[k]||0),0); }
+function laGiftT(b){ const i=LA_TB.findIndex(r=>b>=r[0]&&b<=r[1]); return laPack(LA_TG[i]); }
+function laGiftR(b){ const i=LA_WB.findIndex(r=>b>=r[0]&&b<=r[1]); return laPack(LA_RG[i]); }
 function laNew(n){ const z=()=>new Float64Array(n); return {d:z(), m:z(), g:z(), x:z()}; }
 // expected rental days, milestone cost and welcome gifts per period, for every segment and bucket, at exit multiplier k
 function laEval(k, Yf, q){
@@ -432,7 +433,7 @@ function laEval(k, Yf, q){
     const sb=S[b]; if(sb<=0 || w===0) return;
     for(let p=PIDX[t0]; p<NP; p++){ const P=PER[p], lo=Math.max(P.a,t0); o.d[p]+= w*(CS[b+P.e-t0]-CS[b+lo-t0-1])/sb; o.x[p]+= w*(S[b+lo-t0]-S[b+P.e-t0+1])/sb; }
     for(const m of MDAYS){ if(m<=b) continue; const t=t0+m-b; if(t>=LA_T) break; o.m[PIDX[t]] += w*S[m]/sb*perM[m]; }
-    if(withGift) o.g[PIDX[t0]] += w*laGift(b);
+    if(withGift) o.g[PIDX[t0]] += w*laGiftT(b);
   };
   for(const [bs,n] of Object.entries(LA_ACTIVE)){ const b=+bs; addPath(out.act[laBand(b)], n, b, 0, true); }
   for(let t0=0; t0<LA_T; t0++) addPath(out.nw, q, 1, t0, false);
@@ -443,7 +444,7 @@ function laEval(k, Yf, q){
   const addRet = (o,w,b,t0) => { if(w===0) return; const {Sr,CSr}=retPath(b);
     for(let p=PIDX[t0]; p<NP; p++){ const P=PER[p], i0=Math.max(P.a,t0)-t0, i1=P.e-t0; o.d[p]+= w*(CSr[i1]-(i0>0?CSr[i0-1]:0)); o.x[p]+= w*(Sr[i0]-Sr[i1+1]); }
     for(const m of MDAYS){ if(m<=b) continue; const i=m-b, t=t0+i; if(t>=LA_T) break; o.m[PIDX[t]] += w*Sr[i]*perM[m]; }
-    o.g[PIDX[t0]] += w*laGift(b); };
+    o.g[PIDX[t0]] += w*laGiftR(b); };
   LA_RB.forEach(([, N, r30, qs], j)=>{ for(const qd of qs){ const b=qd+1, w=N/qs.length*r30/30/100;
     for(let t0=0; t0<Math.min(30,LA_T); t0++){ addRet(out.nat[j], w, b, t0); addRet(out.ext[j], w*Yf, b, t0); } } });
   return out;
@@ -474,11 +475,11 @@ function launchCalc(){
   LA_H = laHaz(); PER = laPeriods(); const NP=PER.length;
   const q=+$('la_new').value/7, R0=+$('la_r0').value/100, GAPD=15;
   $('la_end1').textContent = endTxt;
-  const wgc = i => LA_WK.reduce((a,k)=>a+(LA_WG[i][k]||0)*(gk[k]||0),0);
-  let wtA=0, wtI=0, wtC=0;
-  $('la_wgT').innerHTML = LA_WBN.map((n,i)=>{ const c=wgc(i), [a,inA,back]=LA_WCNT[i], tc=(a+back)*c; wtA+=a; wtI+=inA; wtC+=tc;
-    return `<tr><td>${n}</td>${LA_WK.map(k=>`<td class="r"><input type="number" class="sm" data-wg="${i}" data-k="${k}" value="${LA_WG[i][k]}"></td>`).join('')}<td class="r">${rs(c)}</td><td class="r">${num(a)}</td><td class="r">${num(inA)}</td><td class="r">${num(back)}</td><td class="r">${laMoney(tc)}</td></tr>`; }).join('')
-    + `<tr class="tot"><td>Total</td><td colspan="6"></td><td class="r">${num(wtA)}</td><td class="r">${num(wtI)}</td><td class="r">${num(LA_WCNT.reduce((x,r)=>x+r[2],0))}</td><td class="r">${laMoney(wtC)}</td></tr>`;
+  const cells5 = (arr,i,key) => LA_WK.map(k=>`<td class="r"><input type="number" class="sm" data-${key}="${i}" data-k="${k}" value="${arr[i][k]}"></td>`).join('');
+  let tA=0,tC=0; $('la_tgT').innerHTML = LA_TB.map((r,i)=>{ const c=laPack(LA_TG[i]); tA+=r[3]; tC+=r[3]*c; return `<tr><td>${r[2]}</td>${cells5(LA_TG,i,'tg')}<td class="r">${rs(c)}</td><td class="r">${num(r[3])}</td><td class="r">${laMoney(r[3]*c)}</td></tr>`; }).join('')
+    + `<tr class="tot"><td>Total</td><td colspan="6"></td><td class="r">${num(tA)}</td><td class="r">${laMoney(tC)}</td></tr>`;
+  let rN=0,rB=0,rC=0; $('la_rgT').innerHTML = LA_WB.map((r,i)=>{ const c=laPack(LA_RG[i]); rN+=r[3]; rB+=r[4]; rC+=r[4]*c; return `<tr><td>${r[2]}</td>${cells5(LA_RG,i,'rg')}<td class="r">${rs(c)}</td><td class="r">${num(r[3])}</td><td class="r">${num(r[4])}</td><td class="r">${laMoney(r[4]*c)}</td></tr>`; }).join('')
+    + `<tr class="tot"><td>Total</td><td colspan="6"></td><td class="r">${num(rN)}</td><td class="r">${num(rB)}</td><td class="r">${laMoney(rC)}</td></tr>`;
   const base = laEval(k0, 0, q), PHI = laPhi(k0);
   // u = the same % rise in journey length and in return rate; exits fall by X = u/(1+u)
   const seg = (u) => {
@@ -515,7 +516,7 @@ function launchCalc(){
   const totCost = T2.g + T2.m;
   $('la_snap').innerHTML = [
     ['Time period', `${M} month${M>1?'s':''}`, `7 Dec 2026 to ${endTxt}`],
-    ['Total cost', laMoney(totCost), `welcome ${laMoney(T2.g)} + milestones ${laMoney(T2.m)}; paid back by ${laMoney(T2.mgJ)} from longer journeys + ${laMoney(T2.mgR)} from returns`],
+    ['Total cost', laMoney(totCost), `launch benefits ${laMoney(T2.g)} + milestones ${laMoney(T2.m)}; paid back by ${laMoney(T2.mgJ)} from longer journeys + ${laMoney(T2.mgR)} from returns`],
     ['Margin given back', pct(totCost/(baseDays*perDay)), `of the margin all riders earn in the period`],
     ['Journey length needed', up, ok?`${JL0.toFixed(1)} → ${(JL0*(1+u)).toFixed(1)} days`:''],
     ['Return rate needed (30 days)', up, ok?`after a journey ends ${pct(R0)} → ${pct(R0*(1+u))} · inactive on 7 Dec ${pct(rr0)} → ${pct(rr0*(1+u))}`:''],
@@ -540,7 +541,8 @@ document.addEventListener('input', e=>{
   if(t.dataset.b!==undefined) BEN[+t.dataset.b][t.dataset.f] = +t.value;
   if(t.dataset.r!==undefined) RET[+t.dataset.r][1] = +t.value;
   if(t.dataset.m!==undefined) MS[+t.dataset.m][t.dataset.k] = +t.value;
-  if(t.dataset.wg!==undefined) LA_WG[+t.dataset.wg][t.dataset.k] = +t.value;
+  if(t.dataset.tg!==undefined) LA_TG[+t.dataset.tg][t.dataset.k] = +t.value;
+  if(t.dataset.rg!==undefined) LA_RG[+t.dataset.rg][t.dataset.k] = +t.value;
   calc();
 });
 build(); calc();
