@@ -244,7 +244,7 @@
 <section id="s-lw" class="sec n">
   <h2><i></i>Welcome benefits</h2>
   <p class="note" style="margin-top:6px">The only launch input. A one-time gift by the rider's current Bounce Days. Its cost uses each benefit's <b>cost per use and Used %</b> from Usual benefits, so it changes when those change.</p>
-  <table style="max-width:640px"><thead><tr><th>Bounce Days</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">Free day</th><th class="r">Cost per rider</th></tr></thead><tbody id="la_wgT"></tbody></table>
+  <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Active riders</th><th class="r">Inactive riders</th><th class="r">Inactive back in 30 days</th><th class="r">Cost</th></tr></thead><tbody id="la_wgT"></tbody></table></div>
   <p class="note">Active riders get it at launch. Inactive riders get it only after they come back and pay for a plan.</p>
 </section>
 <section id="s-ben" class="sec r">
@@ -395,7 +395,19 @@ const LA_RMUL = [3.9, 3.08, 2.16, 1.71, 1.77], LA_RDAYS = [6943, 18152, 90797, 5
 const LA_GAPS = LA_RB.map(r=>['Away '+r[0]+' days']);
 const LA_BANDS = [[1,14],[15,28],[29,91],[92,175],[176,100000]];
 const LA_BN = ['1–14','15–28','29–91','92–175','176+'];
-let LA_WG = [{hold:1,pl:0,free:0},{hold:1,pl:0,free:0},{hold:1,pl:1,free:0},{hold:1,pl:1,free:1},{hold:1,pl:1,free:1}];
+const LA_WBANDS = [[1,30],[31,60],[61,120],[121,180],[181,270],[271,365],[366,100000]];
+const LA_WBN = ['1–30','31–60','61–120','121–180','181–270','271–365','365+'];
+// riders in each welcome band (data to 25 Nov 2026): active now, inactive now, inactive expected back within 30 days (today's rates)
+const LA_WCNT = [[3421,21165,663],[1819,8335,260],[2045,7958,284],[1374,2952,136],[1045,1511,78],[522,459,25],[344,128,9]];
+const LA_WK = ['unlock','hold','pl','emi','free'], LA_WKN = ['2 hrs unlock','Hold EV','Pay later','EMI week','Free day'];
+let LA_WG = [
+  {unlock:1,hold:1,pl:0,emi:0,free:0},
+  {unlock:1,hold:1,pl:1,emi:0,free:0},
+  {unlock:1,hold:1,pl:1,emi:1,free:0},
+  {unlock:1,hold:1,pl:1,emi:1,free:1},
+  {unlock:1,hold:1,pl:1,emi:1,free:1},
+  {unlock:1,hold:1,pl:1,emi:1,free:1},
+  {unlock:1,hold:1,pl:1,emi:1,free:1}];
 let LA_T = 182; const LA_DMAX = 1300;   // set from the output period
 let LA_CTX = null, LA_H = null, PER = [], PIDX = [];
 const laBand = b => LA_BANDS.findIndex(([lo,hi])=>b>=lo && b<=hi);
@@ -412,7 +424,8 @@ function laHaz(){ const h=new Float64Array(LA_DMAX+2), td=tailDay(); for(let d=1
 function laSurv(k){ const S=new Float64Array(LA_DMAX+2), CS=new Float64Array(LA_DMAX+2); S[1]=1;
   for(let d=1; d<=LA_DMAX; d++) S[d+1]=S[d]*(1-Math.min(1,k*LA_H[d]));
   for(let d=1; d<=LA_DMAX+1; d++) CS[d]=CS[d-1]+S[d]; return {S,CS}; }
-function laGift(b){ const w=LA_WG[laBand(b)]; const g=LA_CTX.grantK; return w.hold*g.hold + w.pl*g.pl + w.free*g.free; }
+const laWBand = b => LA_WBANDS.findIndex(([lo,hi])=>b>=lo && b<=hi);
+function laGift(b){ const w=LA_WG[laWBand(b)], g=LA_CTX.grantK; return LA_WK.reduce((a,k)=>a+(w[k]||0)*(g[k]||0),0); }
 function laNew(n){ const z=()=>new Float64Array(n); return {d:z(), m:z(), g:z(), x:z()}; }
 // expected rental days, milestone cost and welcome gifts per period, for every segment and bucket, at exit multiplier k
 function laEval(k, Yf, q){
@@ -464,7 +477,11 @@ function launchCalc(){
   LA_H = laHaz(); PER = laPeriods(); const NP=PER.length;
   const q=+$('la_new').value/7, R0=+$('la_r0').value/100, GAPD=15;
   $('la_end1').textContent = endTxt;
-  $('la_wgT').innerHTML = LA_BN.map((n,i)=>`<tr><td>${n}</td>${['hold','pl','free'].map(k=>`<td class="r"><input type="number" class="sm" data-wg="${i}" data-k="${k}" value="${LA_WG[i][k]}"></td>`).join('')}<td class="r">${rs(LA_WG[i].hold*gk.hold+LA_WG[i].pl*gk.pl+LA_WG[i].free*gk.free)}</td></tr>`).join('');
+  const wgc = i => LA_WK.reduce((a,k)=>a+(LA_WG[i][k]||0)*(gk[k]||0),0);
+  let wtA=0, wtI=0, wtC=0;
+  $('la_wgT').innerHTML = LA_WBN.map((n,i)=>{ const c=wgc(i), [a,inA,back]=LA_WCNT[i], tc=(a+back)*c; wtA+=a; wtI+=inA; wtC+=tc;
+    return `<tr><td>${n}</td>${LA_WK.map(k=>`<td class="r"><input type="number" class="sm" data-wg="${i}" data-k="${k}" value="${LA_WG[i][k]}"></td>`).join('')}<td class="r">${rs(c)}</td><td class="r">${num(a)}</td><td class="r">${num(inA)}</td><td class="r">${num(back)}</td><td class="r">${laMoney(tc)}</td></tr>`; }).join('')
+    + `<tr class="tot"><td>Total</td><td colspan="6"></td><td class="r">${num(wtA)}</td><td class="r">${num(wtI)}</td><td class="r">${num(LA_WCNT.reduce((x,r)=>x+r[2],0))}</td><td class="r">${laMoney(wtC)}</td></tr>`;
   const base = laEval(k0, 0, q), PHI = laPhi(k0);
   // u = the same % rise in journey length and in return rate; exits fall by X = u/(1+u)
   const seg = (u) => {
