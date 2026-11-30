@@ -395,18 +395,15 @@ const LA_RMUL = [3.9, 3.08, 2.16, 1.71, 1.77], LA_RDAYS = [6943, 18152, 90797, 5
 const LA_GAPS = LA_RB.map(r=>['Away '+r[0]+' days']);
 const LA_BANDS = [[1,14],[15,28],[29,91],[92,175],[176,100000]];
 const LA_BN = ['1–14','15–28','29–91','92–175','176+'];
-const LA_WBANDS = [[1,30],[31,60],[61,120],[121,180],[181,270],[271,365],[366,100000]];
-const LA_WBN = ['1–30','31–60','61–120','121–180','181–270','271–365','365+'];
+const LA_WBANDS = [[1,30],[31,60],[61,120],[121,100000]];
+const LA_WBN = ['1–30','31–60','61–120','121+'];
 // riders in each welcome band (data to 25 Nov 2026): active now, inactive now, inactive expected back within 30 days (today's rates)
-const LA_WCNT = [[3421,21165,663],[1819,8335,260],[2045,7958,284],[1374,2952,136],[1045,1511,78],[522,459,25],[344,128,9]];
+const LA_WCNT = [[3421,21165,663],[1819,8335,260],[2045,7958,284],[3285,5050,248]];
 const LA_WK = ['unlock','hold','pl','emi','free'], LA_WKN = ['2 hrs unlock','Hold EV','Pay later','EMI week','Free day'];
 let LA_WG = [
   {unlock:1,hold:1,pl:0,emi:0,free:0},
   {unlock:1,hold:1,pl:1,emi:0,free:0},
   {unlock:1,hold:1,pl:1,emi:1,free:0},
-  {unlock:1,hold:1,pl:1,emi:1,free:1},
-  {unlock:1,hold:1,pl:1,emi:1,free:1},
-  {unlock:1,hold:1,pl:1,emi:1,free:1},
   {unlock:1,hold:1,pl:1,emi:1,free:1}];
 let LA_T = 182; const LA_DMAX = 1300;   // set from the output period
 let LA_CTX = null, LA_H = null, PER = [], PIDX = [];
