@@ -139,6 +139,12 @@
   .formula{font-size:12.5px;color:var(--b);line-height:1.7;margin-top:8px}
   .formula b{color:var(--h)}
   @media (max-width:900px){ .side{display:none} .wrap{margin-left:0;padding:18px} .tiles,.inp{grid-template-columns:1fr 1fr} }
+  .exBar{display:flex;justify-content:flex-end;margin:4px 0}
+  .exBar button{font:inherit;font-size:12.5px;color:var(--b);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+  .exWrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
+  .exWrap svg{width:100%;height:auto;display:block;font-family:inherit}
+  .exTip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:none;white-space:nowrap}
+  .exTip .k{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -258,14 +264,15 @@
 <section id="s-ms" class="sec r">
   <h2><i></i>Milestones</h2>
   <ol class="pts" id="msThink">
-    <li><b>Rescue benefits:</b> given before renewals. Pay later, Hold EV, EMI week.</li>
-    <li><b>Reward benefits:</b> given after renewals. Free day, goodies, gold coins.</li>
+    <li><b>Same days for everyone:</b> milestones are fixed Bounce Days, whatever a rider's plan or renewal dates.</li>
+    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Pay later, Hold EV, EMI week.</li>
+    <li><b>Reward benefits:</b> given on the milestone day. Free day, goodies, gold coins.</li>
     <li><b>One benefit per milestone, no bundles.</b> Less wait time for the next benefit.</li>
-    <li><b>Spacing follows the data:</b> set for each period below. In the first two weeks most exits happen between renewal days (riders on 1-day plans decide daily), so milestones come every 3–4 days.</li>
+    <li><b>Spacing follows the data:</b> set for each period below. In the first two weeks most exits happen between the Day 7 and Day 14 peaks (riders on 1-day plans decide daily), so milestones come every 3–4 days.</li>
   </ol>
   <h3>Spacing by period</h3>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Days</th><th class="r">Riders leaving per week</th><th class="r">Renewal-day exit</th><th class="r">Other days, per day</th><th class="r">Spacing</th><th class="r">Milestones</th></tr></thead><tbody id="spT"></tbody></table></div>
-  <p class="note">Spacing every 7, 14, 21 or 28 days lines up with 7-day renewals: rescue benefits the day before, rewards the day after, alternating. 3–4 days adds a mid-week rescue milestone. 10 days is a plain interval. Change any benefit below; the choice stays unless that day disappears.</p>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Days</th><th class="r">Riders leaving per week</th><th class="r">Exit on Day 7, 14, 21…</th><th class="r">Other days, per day</th><th class="r">Spacing</th><th class="r">Milestones</th></tr></thead><tbody id="spT"></tbody></table></div>
+  <p class="note">Spacing every 7, 14, 21 or 28 days lines up with the exit peaks on Day 7, 14, 21…: rescue benefits unlock the day before a peak, rewards come the day after, alternating. 3–4 days adds a mid-week rescue milestone. 10 days is a plain interval. Change any benefit below; the choice stays unless that day disappears.</p>
   <h3>Milestones generated</h3>
   <div class="scroll msw"><table id="msT"><thead></thead><tbody></tbody></table></div>
 </section>
@@ -283,6 +290,12 @@
 </section>
 <section id="s-ret" class="sec g">
   <h2><i></i>Retention data (input)</h2>
+  <h3>Exit rate by day</h3>
+  <p class="note" id="exNote">Share of riders still renting on a Bounce Day who leave after it. Dots mark Day 7, 14, 21…, where exits jump.</p>
+  <div class="exBar"><button type="button" id="exTbl">Show table</button></div>
+  <div class="exWrap"><svg id="exSvg" viewBox="0 0 1100 340" role="img" aria-label="Exit rate by day"></svg><div id="exTip" class="exTip"></div></div>
+  <div id="exTW" class="scroll" style="display:none;max-height:340px"><table id="exT" style="max-width:520px"></table></div>
+  <h3>Retention used in the model</h3>
   <table id="retT" style="max-width:720px"><thead><tr><th>Bounce Day</th><th class="r">History %</th><th class="r">Used %</th><th class="r">Riders</th><th class="r">Days left per rider</th></tr></thead><tbody></tbody></table>
 </section>
 <section id="s-src" class="sec n">
@@ -328,8 +341,8 @@ const REWARDS = ['free','holder','free','rain','gold','free','helmet','free','go
 function genMilestones(){
   const L = [{d:2, type:'Tool', why:'First win; lets riders who leave early return the EV cleanly'}];
   SP_P.forEach(([lo,hi],pi)=>{ const s = SP[pi];
-    if(s<7){ for(let m=1; 7*m-4<=hi; m++){ for(const [d,why] of [[7*m-4,'Mid-week, for riders on 1-day plans who decide daily'],[7*m-1,`Day before the Day ${7*m} renewal`]]) if(d>=lo && d<=hi && d>2) L.push({d, type:'Rescue', why}); } }
-    else if(s%7===0){ const w=s/7; let i=0; for(let m=Math.ceil(lo/7); 7*m-1<=hi; m+=w){ const rescue = i%2===0; const d = rescue ? 7*m-1 : 7*m+1; if(d>=lo && d<=hi) L.push({d, type: rescue?'Rescue':'Reward', why: rescue?`Day before the Day ${7*m} renewal`:`Day after the Day ${7*m} renewal`}); i++; } }
+    if(s<7){ for(let m=1; 7*m-4<=hi; m++){ for(const [d,why] of [[7*m-4,'Mid-week, for riders on 1-day plans who decide daily'],[7*m-1,`Ready before the Day ${7*m} exit peak`]]) if(d>=lo && d<=hi && d>2) L.push({d, type:'Rescue', why}); } }
+    else if(s%7===0){ const w=s/7; let i=0; for(let m=Math.ceil(lo/7); 7*m-1<=hi; m+=w){ const rescue = i%2===0; const d = rescue ? 7*m-1 : 7*m+1; if(d>=lo && d<=hi) L.push({d, type: rescue?'Rescue':'Reward', why: rescue?`Ready before the Day ${7*m} exit peak`:`After the Day ${7*m} exit peak`}); i++; } }
     else { let i=0; for(let d=lo-1+s; d<=hi; d+=s){ L.push({d, type: i%2===0?'Rescue':'Reward', why:`Every ${s} days`}); i++; } }
   });
   L.sort((a,b)=>a.d-b.d);
@@ -576,6 +589,36 @@ document.addEventListener('input', e=>{
   calc();
 });
 build(); calc();
+// exit rate by day: EXS = series [{name, color, pts:[[day, pct]]}]; booking-day line added when its data is in
+const EXS = [{name:'By Bounce Day', color:'#2a78d6', pts:[[1,1.8],[2,1.2],[3,1.9],[4,1.1],[5,0.8],[6,1.2],[7,12.6],[8,2.5],[9,1.5],[10,1.9],[11,1.2],[12,1.2],[13,1.2],[14,8.2],[15,2.1],[16,1.5],[17,1.7],[18,1.4],[19,1.0],[20,1.3],[21,5.7],[22,1.9],[23,1.4],[24,1.6],[25,1.4],[26,1.1],[27,1.3],[28,5.3],[29,1.8],[30,1.4],[31,1.6],[32,1.0],[33,1.1],[34,1.1],[35,4.5],[36,1.8],[37,1.1],[38,1.4],[39,0.9],[40,1.2],[41,1.0],[42,4.1],[43,1.5],[44,1.3],[45,2.1],[46,1.3],[47,1.1],[48,1.1],[49,4.7],[50,1.4],[51,1.5],[52,1.5],[53,0.9],[54,1.2],[55,1.2],[56,4.4],[57,1.3],[58,1.3],[59,1.3],[60,1.4],[61,1.0],[62,0.7],[63,4.9],[64,1.5],[65,1.5],[66,1.5],[67,1.2],[68,1.2],[69,1.2],[70,3.6],[71,1.7],[72,0.8],[73,1.7],[74,0.9],[75,1.3],[76,0.9],[77,3.6],[78,1.4],[79,1.4],[80,1.0],[81,1.0],[82,1.5],[83,1.0],[84,3.0],[85,1.5],[86,1.0],[87,1.1],[88,1.6],[89,1.1],[90,1.1],[91,2.8]]}];
+function drawExit(){
+  const svg=$('exSvg'), W=1100, Ht=340, m={l:44,r:16,t:18,b:36}, pw=W-m.l-m.r, ph=Ht-m.t-m.b;
+  const maxD=Math.max(...EXS.flatMap(s=>s.pts.map(p=>p[0]))), maxY=Math.ceil(Math.max(...EXS.flatMap(s=>s.pts.map(p=>p[1])))/2)*2;
+  const x=d=>m.l+(d-1)/(maxD-1)*pw, y=v=>m.t+ph-v/maxY*ph;
+  let g='';
+  for(let v=0; v<=maxY; v+=2) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ECE9E5"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#8A8A8A">${v}%</text>`;
+  for(let d=7; d<=maxD; d+=7) if(d%14===0||d===7) g+=`<text x="${x(d)}" y="${Ht-m.b+18}" text-anchor="middle" font-size="11" fill="#8A8A8A">${d}</text>`;
+  g+=`<text x="${W-m.r}" y="${Ht-4}" text-anchor="end" font-size="11" fill="#8A8A8A">Day</text>`;
+  EXS.forEach((s,si)=>{
+    g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`;
+    s.pts.filter(p=>p[0]%7===0).forEach(p=>{ g+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"/>`;
+      if(si===0 && p[0]<=28) g+=`<text x="${x(p[0])+7}" y="${y(p[1])+4}" font-size="11.5" font-weight="600" fill="#262626">Day ${p[0]}: ${p[1]}%</text>`; });
+  });
+  if(EXS.length>1) g+=EXS.map((s,i)=>`<g transform="translate(${W-m.r-260+i*130},${m.t})"><rect width="14" height="3" y="-4" rx="1.5" fill="${s.color}"/><text x="20" y="0" font-size="12" fill="#5E5E5E">${s.name}</text></g>`).join('');
+  g+=`<line id="exX" y1="${m.t}" y2="${m.t+ph}" stroke="#8A8A8A" stroke-dasharray="3 3" style="display:none"/><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent" id="exHit"/>`;
+  svg.innerHTML=g;
+  const tip=$('exTip'), cx=$('exX');
+  $('exHit').onmousemove=e=>{ const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)*W/r.width, d=Math.max(1,Math.min(maxD,Math.round(1+(sx-m.l)/pw*(maxD-1))));
+    cx.setAttribute('x1',x(d)); cx.setAttribute('x2',x(d)); cx.style.display='';
+    tip.innerHTML=`<b>Day ${d}</b>${d%7===0?' (Day 7, 14, 21…)':''}`+EXS.map(s=>{const p=s.pts.find(q=>q[0]===d); return p?`<br><span class="k" style="background:${s.color}"></span>${s.name}: ${p[1]}%`:'';}).join('');
+    tip.style.display='block'; const px=x(d)*r.width/W; tip.style.left=(px>r.width*0.7?px-tip.offsetWidth-12:px+12)+'px'; tip.style.top='12px'; };
+  $('exHit').onmouseleave=()=>{tip.style.display='none'; cx.style.display='none';};
+  const days=[...new Set(EXS.flatMap(s=>s.pts.map(p=>p[0])))].sort((a,b)=>a-b);
+  $('exT').innerHTML=`<thead><tr><th>Day</th>${EXS.map(s=>`<th class="r">${s.name}</th>`).join('')}</tr></thead><tbody>`+days.map(d=>`<tr><td>Day ${d}</td>${EXS.map(s=>{const p=s.pts.find(q=>q[0]===d);return `<td class="r">${p?p[1]+'%':'–'}</td>`;}).join('')}</tr>`).join('')+'</tbody>';
+}
+$('exTbl').onclick=()=>{ const t=$('exTW'), on=t.style.display==='none'; t.style.display=on?'':'none'; $('exTbl').textContent=on?'Hide table':'Show table'; };
+drawExit();
+
 const navLinks=[...document.querySelectorAll('#nav a')];
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('section.sec').forEach(s=>spy.observe(s));
