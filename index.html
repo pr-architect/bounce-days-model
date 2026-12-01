@@ -266,7 +266,8 @@
   <h2><i></i>Milestones</h2>
   <ol class="pts" id="msThink">
     <li><b>Same days for everyone:</b> milestones are fixed Bounce Days, whatever a rider's plan or renewal dates.</li>
-    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Pay later, Hold EV, EMI week.</li>
+    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Up to Day 35, while exits are still falling fast: mostly pay later and EMI week, to keep riders renting, with a hold now and then. From Day 36, when weekly exits level off: more Hold EV.</li>
+    <li><b>2 hrs EV unlock every 7 Bounce Days</b> from Day 2, on its own days. No cost.</li>
     <li><b>Reward benefits:</b> given on the milestone day. Free day, goodies, gold coins.</li>
     <li><b>One benefit per milestone, no bundles.</b> Less wait time for the next benefit.</li>
     <li><b>Spacing follows the data:</b> set for each period below. In the first two weeks most exits happen between the Day 7 and Day 14 peaks (riders on 1-day plans decide daily), so milestones come every 3–4 days.</li>
@@ -337,10 +338,12 @@ const SP_P = [[1,14,'19% → 17%','12.6%, 8.2%','1.3–1.6%'],[15,35,'14% → 12
 let SP = [3,7,7,10,14,21,28,28];
 const SP_OPT = [3,7,10,14,21,28];
 let SP_OVR = {};   // day -> benefit chosen by hand
-const RESCUE_EARLY = ['hold','pl'], RESCUE_LATE = ['emi','pl','hold'];
+// before Day 36 exits are still falling fast: mostly pay later and EMI week (keep riders renting), a hold now and then.
+// from Day 36 weekly exits level off: more value-based, Hold EV first.
+const EARLY_END = 35, RESCUE_EARLY = ['pl','emi','pl','hold'], RESCUE_LATE = ['hold','pl','hold','emi'];
 const REWARDS = ['free','holder','free','rain','gold','free','helmet','free','gold','free','gold','free','gold','free','gold'];
 function genMilestones(){
-  const L = [{d:2, type:'Tool', why:'First win; lets riders who leave early return the EV cleanly'}];
+  const L = [{d:2, type:'Tool', why:'First win. Repeats every 7 Bounce Days (Day 9, 16, 23…), no cost'}];
   SP_P.forEach(([lo,hi],pi)=>{ const s = SP[pi];
     if(s<7){ for(let m=1; 7*m-4<=hi; m++){ for(const [d,why] of [[7*m-4,'Mid-week, for riders on 1-day plans who decide daily'],[7*m-1,`Ready before the Day ${7*m} exit peak`]]) if(d>=lo && d<=hi && d>2) L.push({d, type:'Rescue', why}); } }
     else if(s%7===0){ const w=s/7; let i=0; for(let m=Math.ceil(lo/7); 7*m-1<=hi; m+=w){ const rescue = i%2===0; const d = rescue ? 7*m-1 : 7*m+1; if(d>=lo && d<=hi) L.push({d, type: rescue?'Rescue':'Reward', why: rescue?`Ready before the Day ${7*m} exit peak`:`After the Day ${7*m} exit peak`}); i++; } }
@@ -349,7 +352,7 @@ function genMilestones(){
   L.sort((a,b)=>a.d-b.d);
   let ri=0, rl=0, wi=0; MS={}; MINFO={};
   L.forEach(x=>{ if(MS[x.d]) return;
-    let k = x.type==='Tool' ? 'unlock' : x.type==='Rescue' ? (x.d<55 ? RESCUE_EARLY[ri++ % 2] : RESCUE_LATE[rl++ % 3]) : REWARDS[Math.min(wi++, REWARDS.length-1)];
+    let k = x.type==='Tool' ? 'unlock' : x.type==='Rescue' ? (x.d<=EARLY_END ? RESCUE_EARLY[ri++ % 4] : RESCUE_LATE[rl++ % 4]) : REWARDS[Math.min(wi++, REWARDS.length-1)];
     if(SP_OVR[x.d]) k = SP_OVR[x.d];
     MS[x.d] = {[k]:1}; MINFO[x.d] = x; });
   MDAYS = Object.keys(MS).map(Number).sort((a,b)=>a-b);
@@ -427,7 +430,7 @@ function calc(){
   // milestones
   let totCost=0; const yr={};
   MDAYS.forEach(d=>{ BEN.forEach(b=>yr[b.k]=(yr[b.k]||0)+(MS[d][b.k]||0)); if($('mc'+d)) $('mc'+d).textContent = rs(perM[d]); });
-  if($('msCount')) $('msCount').textContent = BEN.filter(b=>yr[b.k]).map(b=>`${b.n} ×${yr[b.k]}`).join(', ');
+  if($('msCount')) $('msCount').textContent = BEN.filter(b=>yr[b.k]).map(b=>b.k==='unlock'?`${b.n} weekly`:`${b.n} ×${yr[b.k]}`).join(', ');
 
   MDAYS.forEach(d=>{ totCost += N*B[d]*perM[d]; });
   if($('mcTot')) $('mcTot').textContent = rs(totCost/N) + ' per new rider, over 18 months';
