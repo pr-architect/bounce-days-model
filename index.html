@@ -266,12 +266,14 @@
   <h2><i></i>Milestones</h2>
   <ol class="pts" id="msThink">
     <li><b>Same days for everyone:</b> milestones are fixed Bounce Days, whatever a rider's plan or renewal dates.</li>
-    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Up to Day 35, while exits are still falling fast: EMI week every 7 days, pay later mid-week. From Day 36, when weekly exits level off: Hold EV comes in, alternating with pay later and the occasional EMI week.</li>
+    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Up to Day 35, while exits are still falling fast: EMI week every 7 days, pay later mid-week. From Day 36, when weekly exits level off: pay later, with the occasional EMI week.</li>
+    <li><b>Hold EV</b> on its own track: first on Day 24, then every two weeks, for break days.</li>
     <li><b>2 hrs EV unlock</b> is always available from Day 2, at any plan expiry. ₹100 from the deposit, returned if the rider recharges. No cost to Bounce.</li>
     <li><b>Reward benefits:</b> given on the milestone day. Free day, goodies, gold coins.</li>
     <li><b>One benefit per milestone, no bundles.</b> Less wait time for the next benefit.</li>
     <li><b>Spacing follows the data:</b> set for each period below. In the first two weeks most exits happen between the Day 7 and Day 14 peaks (riders on 1-day plans decide daily), so milestones come every 3–4 days.</li>
   </ol>
+  <p class="note">Hold EV: Day 24, then <select id="holdEvery"><option value="14" selected>every two weeks</option><option value="28">every four weeks</option></select>, on its own days.</p>
   <h3>Spacing by period</h3>
   <div class="scroll"><table><thead><tr><th>#</th><th>Days</th><th class="r">Riders leaving per week</th><th class="r">Exit on Day 7, 14, 21…</th><th class="r">Other days, per day</th><th class="r">Spacing</th><th class="r">Milestones</th></tr></thead><tbody id="spT"></tbody></table></div>
   <p class="note">Spacing every 7, 14, 21 or 28 days lines up with the exit peaks on Day 7, 14, 21…: rescue benefits unlock the day before a peak, rewards come the day after, alternating. 3–4 days adds a mid-week rescue milestone. 10 days is a plain interval. Change any benefit below; the choice stays unless that day disappears.</p>
@@ -341,7 +343,8 @@ let SP_OVR = {};   // day -> benefit chosen by hand
 // before Day 36 exits are still falling fast: mostly pay later and EMI week (keep riders renting), a hold now and then.
 // from Day 36 weekly exits level off: more value-based, Hold EV first.
 // up to Day 35: EMI week every 7 days (day before each exit peak), pay later mid-week. Hold EV starts later, from Day 36.
-const EARLY_END = 35, RESCUE_LATE = ['hold','pl','hold','emi'];
+// Hold EV on its own track: Day 24, then every HOLD_EVERY days (14 or 28). Other late rescues: pay later, occasional EMI week.
+const EARLY_END = 35, RESCUE_LATE = ['pl','pl','emi']; let HOLD_EVERY = 14; const HOLD_FIRST = 24;
 const REWARDS = ['free','holder','free','rain','gold','free','helmet','free','gold','free','gold','free','gold','free','gold'];
 function genMilestones(){
   const L = [{d:2, type:'Tool', why:'Always available from Day 2 at any plan expiry. ₹100 from deposit, returned on recharge'}];
@@ -350,11 +353,12 @@ function genMilestones(){
     else if(s%7===0){ const w=s/7; let i=0; for(let m=Math.ceil(lo/7); 7*m-1<=hi; m+=w){ const rescue = i%2===0; const d = rescue ? 7*m-1 : 7*m+1; if(d>=lo && d<=hi) L.push({d, type: rescue?'Rescue':'Reward', why: rescue?`Ready before the Day ${7*m} exit peak`:`After the Day ${7*m} exit peak`}); i++; } }
     else { let i=0; for(let d=lo-1+s; d<=hi; d+=s){ L.push({d, type: i%2===0?'Rescue':'Reward', why:`Every ${s} days`}); i++; } }
   });
+  for(let d=HOLD_FIRST; d<=548; d+=HOLD_EVERY){ let h=d; while(L.some(x=>x.d===h)) h++; L.push({d:h, type:'Rescue', k:'hold', why: d===HOLD_FIRST ? 'First Hold EV, for a break day once riders have settled in' : `Hold EV every ${HOLD_EVERY===14?'two weeks':'four weeks'}, for a break day`}); }
   for(let m=1; 7*m-1<=EARLY_END; m++) if(!L.some(x=>x.d===7*m-1)) L.push({d:7*m-1, type:'Rescue', why:`EMI week every 7 days to Day 35; ready before the Day ${7*m} exit peak`});
   L.sort((a,b)=>a.d-b.d);
   let ri=0, rl=0, wi=0; MS={}; MINFO={};
   L.forEach(x=>{ if(MS[x.d]) return;
-    let k = x.type==='Tool' ? 'unlock' : x.type==='Rescue' ? (x.d<=EARLY_END ? (x.d%7===6 ? 'emi' : 'pl') : RESCUE_LATE[rl++ % 4]) : REWARDS[Math.min(wi++, REWARDS.length-1)];
+    let k = x.type==='Tool' ? 'unlock' : x.k ? x.k : x.type==='Rescue' ? (x.d<=EARLY_END ? (x.d%7===6 ? 'emi' : 'pl') : RESCUE_LATE[rl++ % 3]) : REWARDS[Math.min(wi++, REWARDS.length-1)];
     if(SP_OVR[x.d]) k = SP_OVR[x.d];
     MS[x.d] = {[k]:1}; MINFO[x.d] = x; });
   MDAYS = Object.keys(MS).map(Number).sort((a,b)=>a-b);
@@ -588,6 +592,7 @@ document.addEventListener('input', e=>{
   const t=e.target;
   if(t.dataset.b!==undefined) BEN[+t.dataset.b][t.dataset.f] = +t.value;
   if(t.dataset.r!==undefined) RET[+t.dataset.r][1] = +t.value;
+  if(t.id==='holdEvery'){ HOLD_EVERY = +t.value; genMilestones(); buildMs(); }
   if(t.dataset.sp!==undefined){ SP[+t.dataset.sp] = +t.value; genMilestones(); buildMs(); }
   if(t.dataset.ov!==undefined){ SP_OVR[+t.dataset.ov] = t.value; genMilestones(); buildMs(); }
   if(t.dataset.tg!==undefined) LA_TG[+t.dataset.tg][t.dataset.k] = +t.value;
