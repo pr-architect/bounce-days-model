@@ -267,7 +267,7 @@
   <h2><i></i>Milestones</h2>
   <ol class="pts" id="msThink">
     <li><b>Same days for everyone:</b> milestones are fixed Bounce Days, whatever a rider's plan or renewal dates.</li>
-    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Up to Day 35, while exits are still falling fast: EMI week every 7 days, pay later mid-week. From Day 36: pay later between the holds, so a rescue comes every week to Day 91 and every two weeks after. EMI week on Days 64 and 141 only; after six months it's available on request, not pushed.</li>
+    <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. EMI week every 14 days to Day 60 (Days 6, 20, 34, 48), then every four weeks. Pay later on Days 3, 10, 24, 38, 50 and 78, then every four weeks from Day 113.</li>
     <li><b>Hold EV</b> on its own track: first on Day 15, then every two weeks to Day 91, then every four weeks, for break days.</li>
     <li><b>2 hrs EV unlock</b> is always available from Day 2, at any plan expiry. ₹100 from the deposit, returned if the rider recharges. No cost to Bounce.</li>
     <li><b>Reward benefits:</b> given on the milestone day, late in the journey. Free day on Day 30, then every 45 days. One goodie every 60 days from Day 60 (mobile holder, raincoat, helmet, in turn).</li>
@@ -357,12 +357,13 @@ function genMilestones(){
   GOODIES.forEach((k,i)=>{ const d=GOODIE_FIRST+i*GOODIE_EVERY; if(d<=548) add(d,k,'Reward',`One goodie every ${GOODIE_EVERY} days from Day ${GOODIE_FIRST}`); });
   // rescues up to Day 35: pay later mid-week, EMI week before each exit peak
   [3,10].forEach(d=>add(d,'pl','Rescue','Mid-week, for riders on 1-day plans who decide daily'));
-  for(let m=1; 7*m-1<=35; m++) add(7*m-1,'emi','Rescue',`EMI week every 7 days to Day 35; ready before the Day ${7*m} exit peak`);
+  [24,38].forEach(d=>add(d,'pl','Rescue','Pay later between the EMI weeks, for cash gaps'));
+  for(let d=6; d<=548; d+=(d<48?14:28)) add(d,'emi','Rescue', d<=48 ? `EMI week every 14 days to Day 60; ready before the Day ${d+1} exit peak` : 'EMI week every 4 weeks');
   // Hold EV
   for(let d=HOLD_FIRST; d<=548; d+=(HOLD_EVERY===1428 ? (d<91?14:28) : HOLD_EVERY)) add(d,'hold','Rescue', d===HOLD_FIRST ? 'First Hold EV, for a break day' : `Hold EV every ${HOLD_EVERY===14||(HOLD_EVERY===1428&&d<91)?'two weeks':'four weeks'}, for a break day`);
   // pay later after Day 35, between the holds: weekly rescue to Day 91, every two weeks after. EMI week on two of these slots, none pushed after six months
-  const PL = [50,64,78]; for(let d=113; d<=548; d+=28) PL.push(d);
-  PL.forEach(d=> PL_EMI.includes(d) ? add(d,'emi','Rescue','Occasional EMI week, for riders still on 1-day plans') : add(d,'pl','Rescue', d<92 ? 'Pay later, a week after each hold' : 'Pay later every four weeks, two weeks after each hold'));
+  const PL = [50,78]; for(let d=113; d<=548; d+=28) PL.push(d);
+  PL.forEach(d=> add(d,'pl','Rescue', d<92 ? 'Pay later, a week after a hold' : 'Pay later every four weeks, two weeks after each hold'));
   MS={}; MINFO={};
   T.forEach(x=>{ let d=x.d; while(MS[d]) d++; let k = SP_OVR[d] || x.k; MS[d]={[k]:1}; MINFO[d]={...x, d}; });
   MDAYS = Object.keys(MS).map(Number).sort((a,b)=>a-b);
