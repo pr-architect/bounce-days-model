@@ -186,7 +186,7 @@
   </div></div>
 
   <div class="sb"><h4>Output summary</h4>
-  <div class="per"><label for="la_months">Output period</label><input type="number" id="la_months" value="6" min="1" max="18"><span class="unit">months from launch (1–18)</span></div>
+  <div class="per"><label for="la_months">Output period</label><input type="number" id="la_months" value="12" min="1" max="18"><span class="unit">months from launch (1–18)</span></div>
   <div class="tiles snapt" id="la_snap"></div></div>
 </section>
 <section id="s-l2" class="sec r">
@@ -212,7 +212,7 @@
   <h2><i></i>Inputs</h2>
   <h3>Revenue</h3>
   <div class="inp">
-    <div><label>Average rental per day <span class="unit">₹</span></label><input type="number" id="rent" value="295.5"></div>
+    <div><label>Average rental per day <span class="unit">₹</span></label><input type="number" id="rent" value="300"></div>
   </div>
   <h3>Riders</h3>
   <div class="inp">
@@ -223,7 +223,7 @@
     <div><label>Energy <span class="unit">₹</span></label><input type="number" id="energy" value="80"></div>
     <div><label>Maintenance <span class="unit">₹</span></label><input type="number" id="maint" value="20"></div>
     <div><label>Bike <span class="unit">₹</span></label><input type="number" id="bike" value="100"></div>
-    <div><label>Misc <span class="unit">₹</span></label><input type="number" id="misc" value="0"></div>
+    <div><label>Misc <span class="unit">₹</span></label><input type="number" id="misc" value="25"></div>
   </div>
   <h3>Margin</h3>
   <div class="inp">
@@ -254,6 +254,7 @@
   <p class="note" style="margin-top:6px">The only launch inputs. Both are one-time, at launch, by the rider's current Bounce Days. Costs use each benefit's <b>cost per use and Used %</b> from Usual benefits.</p>
   <h3>Thank You benefits: active riders, on launch day</h3>
   <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Active riders</th><th class="r">Cost</th></tr></thead><tbody id="la_tgT"></tbody></table></div>
+  <p class="note">Benefits are saved, so a Thank You benefit followed by a milestone a day or two later just adds up in the wallet; the extra cost is small. To keep the launch moment clear, the launch message also shows the rider's next milestone, and riders whose next milestone is within 3 days get both in one message ("Thank you: Hold EV and Pay later added. Next: Hold EV on Day 43, in 2 days."). Milestone days are not moved for anyone.</p>
   <h3>Welcome back benefits: riders inactive on 7 Dec, after their first paid plan</h3>
   <div class="scroll"><table><thead><tr><th>Bounce Days</th><th class="r">2 hrs unlock</th><th class="r">Hold EV</th><th class="r">Pay later</th><th class="r">EMI week</th><th class="r">Free day</th><th class="r">Cost per rider</th><th class="r">Inactive riders</th><th class="r">Back in 30 days (today's rate)</th><th class="r">Cost</th></tr></thead><tbody id="la_rgT"></tbody></table></div>
   <p class="note">Welcome back is only for the fixed list of riders inactive on 7 Dec, so active riders can't lapse to get it. Promoted to inactive riders as a win-back offer; extra riders it brings back also get it (counted in the totals above).</p>
@@ -307,7 +308,7 @@
   <div class="formula">
     <b>From Bounce data</b> (business rules applied: excluded cities and bike model, test bikes; checked against the June 2026 figures for submissions, deployments, same-day swaps and renewals):<br>
     · <b>Rider retention:</b> share of the 38,269 riders whose first paid rental was on or after 15 Jan 2026 still renting on each Bounce Day, to 24 Nov 2026. Measured to Day 271; after that, 6.8% of remaining riders leave each week (the rate over Days 183–267).<br>
-    · <b>Rent ₹295.5 per rental day:</b> actual rent for those riders, excluding activation packs, fees and deposits (7-day plans 64% of days at ₹277, 1-day 28% at ₹338).<br>
+    · <b>Rent ₹300 per rental day</b> (owner set; the data gives ₹295.5): actual rent for those riders, excluding activation packs, fees and deposits (7-day plans 64% of days at ₹277, 1-day 28% at ₹338).<br>
     · <b>Active riders: 10,570</b> renting on 24 Nov 2026, by lifetime Bounce Days.<br>
     · <b>Inactive riders: 42,508</b> on 25 Nov 2026, by time away, with each group's spread of lifetime Bounce Days.<br>
     · <b>Return rates (30 days, no offer):</b> averaged over five reference dates, Jun–Oct 2026: 2–14 days away 17.5%, 15–30 days 8.7%, 31–60 days 4.8%, 61–180 days 2.6%, 181+ days 0.7%. 22.2% for riders 2–7 days after a journey ends.<br>
@@ -321,9 +322,9 @@
 <script>
 const BEN = [
   {k:'unlock', n:'2 hrs EV unlock', c:0,   u:100, w:'No cost: the EV is only unlocked so the rider can return it.'},
-  {k:'hold',   n:'Hold EV',         c:46,  u:50, w:'If another rider could have taken the EV: their ₹295.5 rent − ₹100 energy and maintenance = ₹195.5, against the ₹150 hold fee. ₹46 lost.'},
+  {k:'hold',   n:'Hold EV',         c:50,  u:50, w:'If another rider could have taken the EV: their ₹300 rent − ₹100 energy and maintenance = ₹200, against the ₹150 hold fee. ₹50 lost.'},
   {k:'pl',     n:'Pay later',       c:33.8,u:30, w:'10% of pay-later days never paid, at the 1-day price ₹338.'},
-  {k:'free',   n:'Free day',        c:295.5,u:90, w:'A day\'s rent given free (₹295.5).'},
+  {k:'free',   n:'Free day',        c:300,u:90, w:'A day\'s rent given free (₹300).'},
   {k:'emi',    n:'EMI week',        c:430, u:17.5, w:'Most it can cost: rent lost if a daily rider would have paid all 7 days, 7 × ₹338 − ₹1,938. Milestones use the real cost by week of tenure, since riders on 1-day plans often leave mid-week: a ₹147 gain in week 1, about ₹80–230 in weeks 2–5, ₹250–370 later. Launch benefits use this full amount.'},
   {k:'holder', n:'Mobile holder',   c:150, u:100, w:'Purchase cost of the holder.'},
   {k:'rain',   n:'Raincoat',        c:300, u:100, w:'Purchase cost of the raincoat.'},
