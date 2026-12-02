@@ -269,11 +269,11 @@
     <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. Up to Day 35, while exits are still falling fast: EMI week every 7 days, pay later mid-week. From Day 36: pay later between the holds, so a rescue comes every week to Day 91 and every two weeks after. EMI week on Days 64 and 141 only; after six months it's available on request, not pushed.</li>
     <li><b>Hold EV</b> on its own track: first on Day 15, then every two weeks to Day 91, then every four weeks, for break days.</li>
     <li><b>2 hrs EV unlock</b> is always available from Day 2, at any plan expiry. ₹100 from the deposit, returned if the rider recharges. No cost to Bounce.</li>
-    <li><b>Reward benefits:</b> given on the milestone day, late in the journey. Free day at three months, six months and one year. One goodie every 60 days from Day 120 (mobile holder, raincoat, helmet, in turn).</li>
+    <li><b>Reward benefits:</b> given on the milestone day, late in the journey. Free day every 30 days from Day 92. One goodie every 60 days from Day 60 (mobile holder, raincoat, helmet, in turn).</li>
     <li><b>One benefit per milestone, no bundles.</b> Less wait time for the next benefit.</li>
     <li><b>Spacing follows the data:</b> rescue milestones every 3–4 days in the first two weeks (most exits happen between the Day 7 and Day 14 peaks, riders on 1-day plans decide daily), weekly to Day 91 while weekly exits stay at 10–14%, every two weeks after.</li>
   </ol>
-  <p class="note">Hold EV: first on Day <input type="number" class="sm" id="holdFirst" value="15">, then <select id="holdEvery"><option value="14">every two weeks</option><option value="1428" selected>every two weeks to Day 91, then every four weeks</option><option value="28">every four weeks</option></select>. Goodies: one every <input type="number" class="sm" id="goodEvery" value="60"> days from Day <input type="number" class="sm" id="goodFirst" value="120">.</p>
+  <p class="note">Hold EV: first on Day <input type="number" class="sm" id="holdFirst" value="15">, then <select id="holdEvery"><option value="14">every two weeks</option><option value="1428" selected>every two weeks to Day 91, then every four weeks</option><option value="28">every four weeks</option></select>. Goodies: one every <input type="number" class="sm" id="goodEvery" value="60"> days from Day <input type="number" class="sm" id="goodFirst" value="60">. Free day: one every <input type="number" class="sm" id="freeEvery" value="30"> days from Day <input type="number" class="sm" id="freeFirst" value="92">.</p>
   <h3>Spacing by period</h3>
   <div class="scroll"><table><thead><tr><th>#</th><th>Days</th><th class="r">Riders leaving per week</th><th class="r">Exit on Day 7, 14, 21…</th><th class="r">Other days, per day</th><th class="r">Rescue milestones</th><th class="r">Milestones</th></tr></thead><tbody id="spT"></tbody></table></div>
   <p class="note">Change any benefit below; the choice stays on that day.</p>
@@ -345,14 +345,14 @@ let SP_OVR = {};   // day -> benefit chosen by hand
 // from Day 36 weekly exits level off: more value-based, Hold EV first.
 // up to Day 35: EMI week every 7 days (day before each exit peak), pay later mid-week. Hold EV starts later, from Day 36.
 // Hold EV on its own track: Day 24, then every HOLD_EVERY days (14 or 28). Other late rescues: pay later, occasional EMI week.
-const EARLY_END = 35, PL_EMI = [64,141]; const GOODIES = ['holder','rain','helmet','holder','rain','helmet','holder','rain']; let GOODIE_FIRST = 120, GOODIE_EVERY = 60; let HOLD_EVERY = 1428; let HOLD_FIRST = 15;  // HOLD_EVERY: 14, 28, or 1428 = every 2 weeks to Day 91, then every 4 weeks
+const EARLY_END = 35, PL_EMI = [64,141]; const GOODIES = ['holder','rain','helmet','holder','rain','helmet','holder','rain','helmet','holder']; let GOODIE_FIRST = 60, GOODIE_EVERY = 60, FREE_FIRST = 92, FREE_EVERY = 30; let HOLD_EVERY = 1428; let HOLD_FIRST = 15;  // HOLD_EVERY: 14, 28, or 1428 = every 2 weeks to Day 91, then every 4 weeks
 function genMilestones(){
   // Every benefit on its own track (fixed Bounce Days, same for every rider). Rewards placed first, then rescues; a clash moves the later one a day on.
   const T = [];
   const add = (d,k,type,why) => T.push({d,k,type,why});
   add(2,'unlock','Tool','Always available from Day 2 at any plan expiry. ₹100 from deposit, returned on recharge');
   // rewards, late in the journey
-  [[92,'Three months'],[183,'Six months'],[365,'One year']].forEach(([d,w])=>add(d,'free','Reward',`${w}: free day`));
+  for(let d=FREE_FIRST; d<=548; d+=FREE_EVERY) add(d,'free','Reward', d===FREE_FIRST ? 'First free day, about three months in' : `Free day every ${FREE_EVERY} days`);
   GOODIES.forEach((k,i)=>{ const d=GOODIE_FIRST+i*GOODIE_EVERY; if(d<=548) add(d,k,'Reward',`One goodie every ${GOODIE_EVERY} days from Day ${GOODIE_FIRST}`); });
   // rescues up to Day 35: pay later mid-week, EMI week before each exit peak
   [3,10].forEach(d=>add(d,'pl','Rescue','Mid-week, for riders on 1-day plans who decide daily'));
@@ -597,6 +597,8 @@ document.addEventListener('input', e=>{
   const t=e.target;
   if(t.dataset.b!==undefined) BEN[+t.dataset.b][t.dataset.f] = +t.value;
   if(t.dataset.r!==undefined) RET[+t.dataset.r][1] = +t.value;
+  if(t.id==='freeEvery'){ FREE_EVERY = Math.max(7, +t.value||30); genMilestones(); buildMs(); }
+  if(t.id==='freeFirst'){ FREE_FIRST = Math.max(15, +t.value||92); genMilestones(); buildMs(); }
   if(t.id==='goodEvery'){ GOODIE_EVERY = Math.max(14, +t.value||60); genMilestones(); buildMs(); }
   if(t.id==='goodFirst'){ GOODIE_FIRST = Math.max(15, +t.value||120); genMilestones(); buildMs(); }
   if(t.id==='holdFirst'){ HOLD_FIRST = Math.max(3, +t.value||15); genMilestones(); buildMs(); }
