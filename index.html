@@ -270,11 +270,11 @@
     <li><b>Rescue benefits:</b> unlock on the milestone day, offered at the rider's next plan end. EMI week every 14 days to Day 60 (Days 6, 20, 34, 48), then every four weeks. Pay later on Days 3, 10, 24, 38, 50 and 78, then every four weeks from Day 113.</li>
     <li><b>Hold EV</b> on its own track: first on Day 15, then every two weeks to Day 91, then every four weeks, for break days.</li>
     <li><b>2 hrs EV unlock</b> is always available from Day 2, at any plan expiry. ₹100 from the deposit, returned if the rider recharges. No cost to Bounce.</li>
-    <li><b>Reward benefits:</b> given on the milestone day, late in the journey. Free day at one, three, six, nine and 12 months, then every three months. One goodie every 90 days from Day 60 (mobile holder, raincoat, helmet, in turn). Status levels with no-cost perks in between: Silver Day 45, Gold 120, Platinum 210, Elite 300.</li>
+    <li><b>Reward benefits:</b> given on the milestone day, late in the journey. Free day on Day 45, then at three, six, nine and 12 months, then every three months. One goodie every 90 days from Day 60 (mobile holder, raincoat, helmet, in turn).</li>
     <li><b>One benefit per milestone, no bundles.</b> Less wait time for the next benefit.</li>
     <li><b>Spacing follows the data:</b> rescue milestones every 3–4 days in the first two weeks (most exits happen between the Day 7 and Day 14 peaks, riders on 1-day plans decide daily), weekly to Day 91 while weekly exits stay at 10–14%, every two weeks after.</li>
   </ol>
-  <p class="note">Hold EV: first on Day <input type="number" class="sm" id="holdFirst" value="15">, then <select id="holdEvery"><option value="14">every two weeks</option><option value="1428" selected>every two weeks to Day 91, then every four weeks</option><option value="28">every four weeks</option></select>. Goodies: one every <input type="number" class="sm" id="goodEvery" value="90"> days from Day <input type="number" class="sm" id="goodFirst" value="60">. Free day: one, three, six, nine and 12 months, then every three months. Status levels (no cost) between: Silver Day 45, Gold 120, Platinum 210, Elite 300.</p>
+  <p class="note">Hold EV: first on Day <input type="number" class="sm" id="holdFirst" value="15">, then <select id="holdEvery"><option value="14">every two weeks</option><option value="1428" selected>every two weeks to Day 91, then every four weeks</option><option value="28">every four weeks</option></select>. Goodies: one every <input type="number" class="sm" id="goodEvery" value="90"> days from Day <input type="number" class="sm" id="goodFirst" value="60">. Free day: Day 45, then three, six, nine and 12 months, then every three months.</p>
   <h3>Spacing by period</h3>
   <div class="scroll"><table><thead><tr><th>#</th><th>Days</th><th class="r">Riders leaving per week</th><th class="r">Exit on Day 7, 14, 21…</th><th class="r">Other days, per day</th><th class="r">Rescue milestones</th><th class="r">Milestones</th></tr></thead><tbody id="spT"></tbody></table></div>
   <p class="note">Change any benefit below; the choice stays on that day.</p>
@@ -329,7 +329,6 @@ const BEN = [
   {k:'holder', n:'Mobile holder',   c:150, u:100, w:'Purchase cost of the holder.'},
   {k:'rain',   n:'Raincoat',        c:300, u:100, w:'Purchase cost of the raincoat.'},
   {k:'helmet', n:'Rider helmet',    c:400, u:100, w:'Purchase cost of the helmet.'},
-  {k:'level',  n:'Level up',        c:0,   u:100, w:'No cost: a status level with a perk (priority service at the hub, first pick of newer EVs, priority support).'},
 ];
 const RET = [[1,100],[2,98.2],[6,93.4],[13,74.2],[20,62.3],[27,53.8],[28,53.1],[41,41.5],[55,32.3],[97,16.6],[139,9.5],[181,5.8],[223,3.7],[265,2.5],[271,2.3]];
 const EXT = [307,349,365,391,433,475,517,548];   // beyond the data: follow the weekly exit rate
@@ -347,8 +346,7 @@ let SP_OVR = {};   // day -> benefit chosen by hand
 // from Day 36 weekly exits level off: more value-based, Hold EV first.
 // up to Day 35: EMI week every 7 days (day before each exit peak), pay later mid-week. Hold EV starts later, from Day 36.
 // Hold EV on its own track: Day 24, then every HOLD_EVERY days (14 or 28). Other late rescues: pay later, occasional EMI week.
-const EARLY_END = 35, PL_EMI = [64,141]; const GOODIES = ['holder','rain','helmet','holder','rain','helmet','holder','rain','helmet','holder']; let GOODIE_FIRST = 60, GOODIE_EVERY = 90, FREE_FIRST = 30, FREE_EVERY = 45; const FREE_DAYS = [[30,'One month'],[91,'Three months'],[183,'Six months'],[274,'Nine months'],[365,'One year'],[456,'15 months'],[548,'18 months']];
-const LEVELS = [[45,'Silver: priority service at the hub'],[120,'Gold: first pick of newer EVs'],[210,'Platinum: priority support line'],[300,'Elite: Elite badge and name on the hub board']]; let HOLD_EVERY = 1428; let HOLD_FIRST = 15;  // HOLD_EVERY: 14, 28, or 1428 = every 2 weeks to Day 91, then every 4 weeks
+const EARLY_END = 35, PL_EMI = [64,141]; const GOODIES = ['holder','rain','helmet','holder','rain','helmet','holder','rain','helmet','holder']; let GOODIE_FIRST = 60, GOODIE_EVERY = 90, FREE_FIRST = 30, FREE_EVERY = 45; const FREE_DAYS = [[45,'Day 45'],[91,'Three months'],[183,'Six months'],[274,'Nine months'],[365,'One year'],[456,'15 months'],[548,'18 months']]; let HOLD_EVERY = 1428; let HOLD_FIRST = 15;  // HOLD_EVERY: 14, 28, or 1428 = every 2 weeks to Day 91, then every 4 weeks
 function genMilestones(){
   // Every benefit on its own track (fixed Bounce Days, same for every rider). Rewards placed first, then rescues; a clash moves the later one a day on.
   const T = [];
@@ -356,7 +354,6 @@ function genMilestones(){
   add(2,'unlock','Tool','Always available from Day 2 at any plan expiry. ₹100 from deposit, returned on recharge');
   // rewards, late in the journey
   FREE_DAYS.forEach(([d,w])=>add(d,'free','Reward',`${w}: free day`));
-  LEVELS.forEach(([d,w])=>add(d,'level','Reward',`Level up. ${w}`));
   GOODIES.forEach((k,i)=>{ const d=GOODIE_FIRST+i*GOODIE_EVERY; if(d<=548) add(d,k,'Reward',`One goodie every ${GOODIE_EVERY} days from Day ${GOODIE_FIRST}`); });
   // rescues up to Day 35: pay later mid-week, EMI week before each exit peak
   [3,10].forEach(d=>add(d,'pl','Rescue','Mid-week, for riders on 1-day plans who decide daily'));
